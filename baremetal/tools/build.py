@@ -21,16 +21,28 @@ def main():
     if not cc:
         raise SystemExit("Source ESP-IDF export.sh first (Xtensa compiler not on PATH).")
     prefix = str(Path(cc).parent / "xtensa-esp32-elf-")
-    sources = [BM / p for p in ["arch/start.S", "arch/vectors.S", "arch/worker.S",
-               "kernel/sched.c", "kernel/board.c", "kernel/minilib.c", "kernel/platform.c", "kernel/main.c"]]
+    sources = [BM / p for p in ["arch/start.S", "arch/vectors.S", "arch/worker.S", "arch/usertrap.S",
+               "kernel/sched.c", "kernel/board.c", "kernel/userproc.c", "kernel/elfcheck.c", "kernel/minilib.c", "kernel/platform.c", "kernel/main.c"]]
     sources += [PROJECT / p for p in ["kernel/fs/fs.c", "kernel/fs/bio.c", "kernel/fs/log.c",
                 "kernel/xfs.c", "kernel/selftest.c", "main/shell_parse.c"]]
-    subprocess.run([sys.executable, str(PROJECT / "tools/mkfs.py"), str(out / "rootfs.img"), "--native"], check=True)
+    user_flags = ["-Os", "-std=c11", "-mabi=call0", "-fno-branch-count-reg", "-mlongcalls",
+                  "-mtext-section-literals", "-ffreestanding", "-fno-builtin", "-fno-stack-protector",
+                  "-fno-tree-loop-distribute-patterns", "-Wall", "-Wextra", "-Werror", "-nostdlib",
+                  "-nostartfiles", "-nodefaultlibs", "-Wl,--build-id=none", "-Wl,-z,max-page-size=4",
+                  "-Wl,-z,common-page-size=4", "-Wl,-s", "-T", str(BM / "user/user.ld")]
+    programs = []
+    for name in ["hello", "forktest", "execdemo", "fault"]:
+        user_elf = out / (name + ".elf")
+        subprocess.run([cc, *user_flags, str(BM / "user/start.S"), str(BM / ("user/" + name + ".c")),
+                        "-o", str(user_elf)], check=True)
+        programs += ["--program", name + "=" + str(user_elf)]
+    subprocess.run([sys.executable, str(PROJECT / "tools/mkfs.py"), str(out / "rootfs.img"),
+                    "--native", "--blocks", "96", *programs], check=True)
     rootfs = out / "rootfs.S"
     rootfs.write_text('.section .rodata.rootfs,"a"\n.balign 4\n.global rootfs_start, rootfs_end\n'
                       'rootfs_start:\n.incbin "' + str(out / "rootfs.img") + '"\nrootfs_end:\n')
     sources.append(rootfs)
-    flags = ["-std=c11", "-Os", "-g", "-mabi=call0", "-mlongcalls", "-mtext-section-literals",
+    flags = ["-std=c11", "-Os", "-g", "-mabi=call0", "-fno-branch-count-reg", "-mlongcalls", "-mtext-section-literals",
              "-ffreestanding", "-fno-builtin", "-fno-stack-protector", "-fno-common",
              "-fno-tree-loop-distribute-patterns", "-ffunction-sections", "-fdata-sections",
              "-Wall", "-Wextra", "-Werror", "-Wno-sign-compare", "-DXV6_BAREMETAL=1",
@@ -39,6 +51,11 @@ def main():
     for i, source in enumerate(sources):
         obj = out / (str(i) + "_" + source.stem + ".o")
         subprocess.run([cc, *flags, "-c", str(source), "-o", str(obj)], check=True)
+        if source.suffix == ".c":
+            assembly = obj.with_suffix(".s")
+            subprocess.run([cc, *flags, "-S", str(source), "-o", str(assembly)], check=True)
+            if re.search(r"(?m)^\s+loop(?:nez|gtz)?\s", assembly.read_text()):
+                raise SystemExit(f"Unsafe hardware loop instruction in exception-capable build: {source}")
         objects.append(str(obj))
     elf = out / "esp_xv6_native.elf"
     subprocess.run([cc, "-mabi=call0", "-nostdlib", "-nostartfiles", "-nodefaultlibs",

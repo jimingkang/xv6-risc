@@ -1,7 +1,7 @@
 #include "xv6_port.h"
 #include "sched.h"
 
-static _Alignas(16) uchar disk[128 * BSIZE];
+static _Alignas(16) uchar disk[96 * BSIZE];
 static size_t disk_size;
 static struct proc fs_context;
 static unsigned lock_waits;

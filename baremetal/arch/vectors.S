@@ -28,7 +28,7 @@ xv6_vectors:
     .org 0x300
     j xv6_fatal_vector
     .org 0x340
-    j xv6_fatal_vector
+    j xv6_user_exception_entry
     .org 0x3c0
     j xv6_fatal_vector
     .org 0x400
@@ -71,6 +71,7 @@ xv6_irq_entry:
     rur a2, THREADPTR
     s32i a2, a1, 88
     mov a2, a1
+    movi a1, _irq_stack_top
     call0 xv6_irq_dispatch
     j xv6_frame_restore
 

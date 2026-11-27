@@ -1,6 +1,7 @@
 #include "xfs.h"
 #include "sched.h"
 #include "shell_parse.h"
+#include "userproc.h"
 
 extern const uchar rootfs_start[], rootfs_end[];
 extern void xv6_busy_worker(void *arg);
@@ -25,6 +26,7 @@ static void mutex_worker(void *arg)
 }
 static int sched_test(void)
 {
+    xv6_trace_begin();
     memset(workers, 0, sizeof(workers));
     int ids[2];
     ids[0] = xv6_spawn("busy-A", xv6_busy_worker, &workers[0]);
@@ -39,12 +41,14 @@ static int sched_test(void)
         if (a.state == ZOMBIE && b.state == ZOMBIE) break;
         xv6_sleep(1);
     }
+    int passed = 1;
     for (int i = 0; i < 2; ++i) {
         xv6_proc p; xv6_proc_stats(ids[i], &p);
         printf("busy-%c iterations=%u timer=%u switches=%u errors=%u state=%d\n",
                'A' + i, (unsigned)workers[i].iterations, (unsigned)p.timer_runs, (unsigned)p.switches, (unsigned)workers[i].errors, p.state);
-        if (workers[i].iterations < 1000 || workers[i].errors || p.timer_runs < 2 || p.state != ZOMBIE) return -1;
+        if (workers[i].iterations < 1000 || workers[i].errors || p.timer_runs < 2 || p.state != ZOMBIE) passed = 0;
     }
+    if (!passed) { xv6_trace_dump(); return -1; }
     xv6_mutex_init(&demo_mutex); demo_value = demo_done = 0;
     unsigned waits = xv6_mutex_wait_count();
     if (xv6_spawn("lock-A", mutex_worker, NULL) < 0 || xv6_spawn("lock-B", mutex_worker, NULL) < 0) panic("mutex test spawn");
@@ -54,6 +58,19 @@ static int sched_test(void)
            demo_value, demo_done, xv6_mutex_wait_count() - waits, (unsigned)(xv6_ticks() - start));
     if (demo_done != 2 || demo_value != 8 || xv6_mutex_wait_count() == waits) return -1;
     puts("schedtest: PASS (timer preemption, register context, sleep/wakeup, exit, mutex contention)");
+    return 0;
+}
+
+static int process_test(void)
+{
+    char *hello[]={"/bin/hello","argument-check"};
+    char *fork[]={"/bin/forktest"};
+    char *replace[]={"/bin/execdemo"};
+    char *fault[]={"/bin/fault"};
+    char *bad[]={"/README"};
+    if (xv6_user_run(1,bad)!=-1 || xv6_user_run(2,hello)!=0 ||
+        xv6_user_run(1,fork)!=0 || xv6_user_run(1,replace)!=23 || xv6_user_run(1,fault)!=128) return -1;
+    puts("proctest: PASS (ELF exec, syscall, fork snapshots, FD sharing, wait, fault exit)");
     return 0;
 }
 
@@ -69,17 +86,19 @@ static int cat_file(const char *path)
 }
 static void help(void)
 {
-    puts("help | uname | tasks (ps) | schedtest | selftest | uptime | sleep MS | reboot");
+    puts("help | uname | tasks (ps) | schedtest | proctest | selftest | uptime | sleep MS | reboot");
     puts("pwd | cd PATH | ls [PATH] | cat PATH | stat PATH | mkdir PATH | rm PATH");
     puts("write PATH TEXT | append PATH TEXT | ln OLD NEW");
-    puts("CPU0 native scheduler; no FreeRTOS; RAM disk resets on reboot.");
+    puts("exec /bin/hello [ARGS] | exec /bin/forktest | exec /bin/execdemo\nCPU0 native scheduler; two snapshot processes, no hardware memory isolation.");
 }
 static int run(int argc, char **argv)
 {
     const char *cmd = argv[0];
     if (!strcmp(cmd, "help") && argc == 1) { help(); return 0; }
-    if (!strcmp(cmd, "uname") && argc == 1) { puts("esp-xv6 M2 Xtensa-call0 native-preemptive no-FreeRTOS CPU0"); return 0; }
-    if ((!strcmp(cmd, "tasks") || !strcmp(cmd, "ps")) && argc == 1) { xv6_sched_dump(); return 0; }
+    if (!strcmp(cmd, "uname") && argc == 1) { puts("esp-xv6 M3 Xtensa-call0 native-processes no-FreeRTOS CPU0"); return 0; }
+    if ((!strcmp(cmd, "tasks") || !strcmp(cmd, "ps")) && argc == 1) { xv6_sched_dump(); xv6_user_dump(); return 0; }
+    if (!strcmp(cmd, "proctest") && argc == 1) return process_test();
+    if (!strcmp(cmd, "exec") && argc >= 2) return xv6_user_run(argc - 1, argv + 1) < 0 ? -1 : 0;
     if (!strcmp(cmd, "schedtest") && argc == 1) return sched_test();
     if (!strcmp(cmd, "selftest") && argc == 1) return xfs_selftest();
     if (!strcmp(cmd, "pwd") && argc == 1) { puts(cwd); return 0; }
@@ -165,12 +184,13 @@ static void shell(void *arg)
 void xv6_kernel_main(void)
 {
     xv6_board_init();
-    puts("\nesp-xv6 M2: standalone Xtensa LX6 / call0");
+    puts("\nesp-xv6 M3: native user processes / ELF exec / snapshot fork");
     puts("FreeRTOS is NOT linked or started. CPU0=80MHz, CPU1 held stalled.");
     puts("Native vectors + CCOMPARE1 timer + round-robin scheduler, 100Hz.");
-    puts("Internal-RAM stacks/disk; PSRAM and application watchdogs not enabled in M2.");
+    puts("Internal-RAM stacks/disk; PSRAM and application watchdogs not enabled in M3.");
     if (xfs_mount(rootfs_start, rootfs_end - rootfs_start)) panic("rootfs mount");
-    puts("rootfs mounted: 128 KiB (native sleep-channel locks)");
+    puts("rootfs mounted: 96 KiB (ELF programs in /bin)");
+    xv6_user_init();
     xv6_sched_init();
     if (xv6_spawn("shell", shell, NULL) != 1) panic("shell spawn");
     xv6_sched_start();

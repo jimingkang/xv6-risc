@@ -1,6 +1,8 @@
 # esp-xv6：经典 ESP32-CAM / Xtensa LX6 移植实验
 
-新增 **M2 原生抢占式调度器**，应用完全不链接 FreeRTOS。构建和架构说明见 [baremetal/README.md](baremetal/README.md)，验证状态见 [docs/NATIVE_VALIDATION.md](docs/NATIVE_VALIDATION.md)。根目录 `idf.py build` 仍保留下面的 M1 托管版本作为回退。
+**M3 用户进程、ELF exec 和快照 fork 已实现并编译，等待实板验证授权。** [实现说明](docs/USER_PROCESSES.md) · [验证状态](docs/PROCESS_VALIDATION.md)。当前 `make native` / `python baremetal/tools/build.py` 构建 M3；M2 恢复固件和源码已保留。
+
+新增 **M2 原生抢占式调度器，已烧录并通过实板验证**，应用完全不链接 FreeRTOS。构建和架构说明见 [baremetal/README.md](baremetal/README.md)，验证状态见 [docs/NATIVE_VALIDATION.md](docs/NATIVE_VALIDATION.md)。根目录 `idf.py build` 仍保留下面的 M1 托管版本作为回退。
 
 这是第一阶段（M1）的 **ESP-IDF 托管移植**：在经典 ESP32 上运行真正移植的 xv6 文件系统代码和原生串口 shell。它不是 RISC-V 模拟器，也还不是取代 FreeRTOS 的完整 xv6 内核。
 

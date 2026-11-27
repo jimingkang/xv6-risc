@@ -1,4 +1,5 @@
 #include "sched.h"
+#include "userproc.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -8,6 +9,15 @@ static unsigned char stacks[XV6_NPROC][XV6_STACK_BYTES]
 static int current = -1;
 static volatile uint32_t ticks;
 static int started;
+static struct { unsigned tick, from, to, a, b, pc; } trace[96];
+static unsigned trace_count, trace_active;
+void xv6_trace_begin(void) { uint32_t ps=xv6_irq_save(); trace_count=0; trace_active=1; xv6_irq_restore(ps); }
+void xv6_trace_dump(void) {
+    uint32_t ps=xv6_irq_save(); trace_active=0; xv6_irq_restore(ps);
+    puts("TRACE tick from to state2 state3 pc");
+    for(unsigned i=0;i<trace_count;++i) printf("%u %u %u %u %u %x\n",trace[i].tick,trace[i].from,trace[i].to,trace[i].a,trace[i].b,trace[i].pc);
+}
+
 
 uint32_t xv6_irq_save(void)
 {
@@ -47,7 +57,7 @@ int xv6_spawn(const char *name, void (*entry)(void *), void *arg)
     uint32_t ps = xv6_irq_save();
     int slot;
     for (slot = 0; slot < XV6_NPROC; ++slot)
-        if (slot != current && (procs[slot].state == UNUSED || procs[slot].state == ZOMBIE)) break;
+        if (slot != current && (procs[slot].state == UNUSED || (procs[slot].state == ZOMBIE && !xv6_user_task_reserved(slot)))) break;
     if (slot == XV6_NPROC) { xv6_irq_restore(ps); return -1; }
     xv6_proc *p = &procs[slot];
     memset(p, 0, sizeof(*p));
@@ -127,13 +137,21 @@ xv6_frame *xv6_irq_dispatch(xv6_frame *frame)
         int index = (current + step) % XV6_NPROC;
         if (index && procs[index].state == RUNNABLE) { next = index; break; }
     }
+    uint32_t old_pc = frame->pc;
+    xv6_user_switch(current, next);
     // Guard both ends of the saved frame before restoring any registers.
     uintptr_t lo = (uintptr_t)stacks[next] + 32;
     uintptr_t hi = (uintptr_t)&stacks[next][XV6_STACK_BYTES];
-    if ((uintptr_t)procs[next].frame < lo || (uintptr_t)(procs[next].frame + 1) > hi ||
+    int kernel_frame = (uintptr_t)procs[next].frame >= lo && (uintptr_t)(procs[next].frame + 1) <= hi;
+    if ((!kernel_frame && !xv6_user_frame_allowed(next, procs[next].frame)) ||
         *(uint32_t *)stacks[next] != 0xa5a5a5a5) {
         extern void panic(const char *);
         panic("task stack overflow");
+    }
+    if (trace_active && trace_count < 96) {
+        trace[trace_count].tick=ticks; trace[trace_count].from=current; trace[trace_count].to=next;
+        trace[trace_count].a=procs[2].state; trace[trace_count].b=procs[3].state;
+        trace[trace_count++].pc=old_pc;
     }
     current = next;
     procs[next].state = RUNNING;
@@ -173,4 +191,14 @@ int xv6_proc_stats(int pid, xv6_proc *out)
     *out = procs[pid];
     xv6_irq_restore(ps);
     return 0;
+}
+
+uintptr_t xv6_task_stack_top(int pid)
+{ return (uintptr_t)&stacks[pid][XV6_STACK_BYTES] - 16; }
+void xv6_reap_task(int pid)
+{
+    if (pid <= 1 || pid >= XV6_NPROC || pid == current || procs[pid].state != ZOMBIE) {
+        extern void panic(const char *); panic("invalid task reap");
+    }
+    procs[pid].state = UNUSED;
 }

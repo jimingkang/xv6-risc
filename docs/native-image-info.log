@@ -1,11 +1,11 @@
 esptool v5.7.0
-Image size: 149552 bytes
+Image size: 196688 bytes
 
 ESP32 Image Header
 ==================
 Image version: 1
 Entry point: 0x40080410
-Segments: 3
+Segments: 5
 Flash size: 4MB
 Flash freq: 40m
 Flash mode: DIO
@@ -22,20 +22,22 @@ Segments Information
 ====================
 Segment   Length   Load addr   File offs  Memory types
 -------  -------  ----------  ----------  ------------
-      0  0x20b5c  0x3f400020  0x00000018  DROM
-      1  0x00084  0x3ffb0000  0x00020b7c  BYTE_ACCESSIBLE, DRAM
-      2  0x03bf8  0x40080000  0x00020c08  IRAM
+      0  0x20b94  0x3f400020  0x00000018  DROM
+      1  0x00084  0x3ffb0000  0x00020bb4  BYTE_ACCESSIBLE, DRAM
+      2  0x03ce0  0x40080000  0x00020c40  IRAM
+      3  0x0b6e8  0x00000000  0x00024928  PADDING
+      4  0x00004  0x400d0020  0x00030018  IROM
 
 ESP32 Image Footer
 ==================
-Checksum: 0x24 (valid)
-Validation hash: 299878234f022986b3cba488dda7280da5b0d0bb4ae3cf31a717a9928c95ee9f (valid)
+Checksum: 0x03 (valid)
+Validation hash: f688f465759136a1934830544e52c22191287ee792f36a0fda5fd15b6458b573 (valid)
 
 Application Information
 =======================
 Project name: esp_xv6_native
 App version: M2-baremetal
-Compile time: Nov 27 2026 18:49:16
+Compile time: Nov 27 2026 19:31:40
 ELF file SHA256: 0000000000000000000000000000000000000000000000000000000000000000
 ESP-IDF: standalone-call0-no-FreeRTOS
 Minimal eFuse block revision: 0.0

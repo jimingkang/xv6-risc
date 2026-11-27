@@ -54,7 +54,7 @@ struct app_desc {
 };
 _Static_assert(sizeof(struct app_desc) == 256, "bootloader descriptor ABI");
 const struct app_desc descriptor __attribute__((section(".rodata.app_desc"), used)) = {
-    .magic = 0xabcd5432, .version = "M2-baremetal", .project = "esp_xv6_native",
+    .magic = 0xabcd5432, .version = "M3-processes", .project = "esp_xv6_native",
     .time = __TIME__, .date = __DATE__, .idf = "standalone-call0-no-FreeRTOS",
     .max_rev = 0xffff, .page_size = 16, .flash_mode = 2,
 };
