@@ -1,0 +1,257 @@
+Adding "flash"'s dependency "all" to list of commands with default set of options.
+[  1%] Built target _project_elf_src
+[  2%] Built target partition_table_bin
+[  2%] Built target xv6_rootfs
+[  2%] Built target memory_ld_in_preprocess
+[  2%] Built target sections_ld_in_preprocess
+[  2%] Performing build step for 'bootloader'
+[  4%] Built target __idf_vfs
+[  1%] Built target bootloader_sections_ld_in_preprocess
+[  1%] Built target bootloader_memory_ld_in_preprocess
+[  5%] Built target __idf_esp_psram
+[  2%] Built target __idf_spi_flash
+[  3%] Built target _project_elf_src
+[  9%] Built target __idf_log
+[  5%] Built target __idf_esp_driver_uart
+[ 14%] Built target __idf_esp_rom
+[  6%] Built target __idf_esp_ringbuf
+[ 17%] Built target __idf_esp_common
+[  7%] Built target __idf_esp_driver_dma
+[ 26%] Built target __idf_esp_hw_support
+[  8%] Built target __idf_cxx
+[ 28%] Built target __idf_esp_system
+[ 10%] Built target __idf_pthread
+[ 33%] Built target __idf_efuse
+[ 48%] Built target __idf_bootloader_support
+[ 16%] Built target __idf_esp_libc
+[ 53%] Built target __idf_esp_security
+[ 56%] Built target __idf_esp_hal_ana_conv
+[ 20%] Built target __idf_freertos
+[ 58%] Built target __idf_esp_hal_i2s
+[ 59%] Built target __idf_esp_hal_wdt
+[ 61%] Built target __idf_esp_hal_timg
+[ 31%] Built target __idf_esp_hw_support
+[ 63%] Built target __idf_esp_image_verify
+[ 64%] Built target __idf_esp_hal_security
+[ 33%] Built target __idf_esp_sleep
+[ 34%] Built target __idf_esp_hal_pmu
+[ 65%] Built target __idf_micro-ecc
+[ 67%] Built target __idf_esp_bootloader_format
+[ 35%] Built target __idf_esp_hal_touch_sens
+[ 71%] Built target __idf_esp_mspi
+[ 37%] Built target __idf_heap
+[ 72%] Built target __idf_esp_hal_mspi
+[ 73%] Built target __idf_esp_hal_clock
+[ 41%] Built target __idf_log
+[ 76%] Built target __idf_esp_hal_gpspi
+[ 42%] Built target __idf_soc
+[ 78%] Built target __idf_esp_hal_cache
+[ 43%] Built target __idf_hal
+[ 81%] Built target __idf_esp_hal_uart
+[ 45%] Built target __idf_esp_rom
+[ 83%] Built target __idf_esp_hal_pmu
+[ 46%] Built target __idf_esp_common
+[ 87%] Built target __idf_esp_hal_gpio
+[ 90%] Built target __idf_hal
+[ 94%] Built target __idf_soc
+[ 55%] Built target __idf_esp_system
+[ 96%] Built target __idf_xtensa
+[ 56%] Built target __idf_esp_pm
+[ 97%] Built target __idf_main
+[ 98%] Built target bootloader.elf
+[ 59%] Built target __idf_esp_mspi
+[100%] Built target gen_bootloader_binary
+[100%] Built target gen_project_binary
+[ 63%] Built target __idf_bootloader_support
+[ 65%] Built target __idf_esp_security
+Bootloader binary size 0x65c0 bytes. 0xa40 bytes (9%) free.
+[ 67%] Built target __idf_esp_timer
+[100%] Built target bootloader_check_size
+[100%] Built target app
+[ 69%] Built target __idf_esp_hal_ana_conv
+[ 69%] No install step for 'bootloader'
+[ 70%] Built target __idf_esp_hal_i2s
+[ 70%] Completed 'bootloader'
+[ 71%] Built target __idf_esp_hal_uart
+[ 73%] Built target bootloader
+[ 73%] Built target __idf_esp_hal_wdt
+[ 74%] Built target __idf_esp_hal_timg
+[ 77%] Built target __idf_efuse
+[ 78%] Built target __idf_esp_partition
+[ 79%] Built target __idf_esp_app_format
+[ 80%] Built target __idf_esp_hal_security
+[ 85%] Built target __idf_spi_flash
+[ 86%] Built target __idf_esp_mm
+[ 87%] Built target __idf_esp_hal_cache
+[ 88%] Built target __idf_esp_driver_gpio
+[ 89%] Built target __idf_esp_hal_mspi
+[ 89%] Built target __idf_esp_hal_clock
+[ 90%] Built target __idf_esp_hal_gpspi
+[ 92%] Built target __idf_esp_hal_gpio
+[ 94%] Built target __idf_esp_stdio
+[ 95%] Built target __idf_xtensa
+[ 98%] Built target __idf_main
+[ 98%] Built target __ldgen_output_sections.ld
+[100%] Built target esp_xv6.elf
+[100%] Built target gen_esp_xv6_binary
+[100%] Built target gen_project_binary
+esp_xv6.bin binary size 0x53be0 bytes. Smallest app partition is 0x100000 bytes. 0xac420 bytes (67%) free.
+[100%] Built target app_check_size
+[100%] Built target app
+Executing action: all (aliases: build)
+Running make in directory /Users/jimingkang/esp-idf/esp-xv6/build
+Executing "make -j 12 all"...
+Executing action: flash
+Running make in directory /Users/jimingkang/esp-idf/esp-xv6/build
+Executing "make -j 12 flash"...
+[  0%] Built target partition_table_bin
+[  1%] Built target xv6_rootfs
+[  2%] Built target _project_elf_src
+[  2%] Built target memory_ld_in_preprocess
+[  2%] Built target sections_ld_in_preprocess
+[  2%] Performing build step for 'bootloader'
+[  4%] Built target __idf_vfs
+[  5%] Built target __idf_esp_psram
+[  1%] Built target _project_elf_src
+[  1%] Built target bootloader_sections_ld_in_preprocess
+[  2%] Built target bootloader_memory_ld_in_preprocess
+[  3%] Built target __idf_spi_flash
+[  5%] Built target __idf_esp_driver_uart
+[  9%] Built target __idf_log
+[  6%] Built target __idf_esp_ringbuf
+[ 14%] Built target __idf_esp_rom
+[  7%] Built target __idf_esp_driver_dma
+[ 17%] Built target __idf_esp_common
+[  8%] Built target __idf_cxx
+[ 26%] Built target __idf_esp_hw_support
+[ 28%] Built target __idf_esp_system
+[ 10%] Built target __idf_pthread
+[ 33%] Built target __idf_efuse
+[ 16%] Built target __idf_esp_libc
+[ 48%] Built target __idf_bootloader_support
+[ 20%] Built target __idf_freertos
+[ 53%] Built target __idf_esp_security
+[ 31%] Built target __idf_esp_hw_support
+[ 56%] Built target __idf_esp_hal_ana_conv
+[ 58%] Built target __idf_esp_hal_i2s
+[ 33%] Built target __idf_esp_sleep
+[ 59%] Built target __idf_esp_hal_wdt
+[ 34%] Built target __idf_esp_hal_pmu
+[ 61%] Built target __idf_esp_hal_timg
+[ 35%] Built target __idf_esp_hal_touch_sens
+[ 63%] Built target __idf_esp_image_verify
+[ 37%] Built target __idf_heap
+[ 64%] Built target __idf_esp_hal_security
+[ 41%] Built target __idf_log
+[ 65%] Built target __idf_micro-ecc
+[ 42%] Built target __idf_soc
+[ 67%] Built target __idf_esp_bootloader_format
+[ 43%] Built target __idf_hal
+[ 71%] Built target __idf_esp_mspi
+[ 45%] Built target __idf_esp_rom
+[ 72%] Built target __idf_esp_hal_mspi
+[ 46%] Built target __idf_esp_common
+[ 73%] Built target __idf_esp_hal_clock
+[ 76%] Built target __idf_esp_hal_gpspi
+[ 55%] Built target __idf_esp_system
+[ 78%] Built target __idf_esp_hal_cache
+[ 56%] Built target __idf_esp_pm
+[ 81%] Built target __idf_esp_hal_uart
+[ 59%] Built target __idf_esp_mspi
+[ 83%] Built target __idf_esp_hal_pmu
+[ 63%] Built target __idf_bootloader_support
+[ 87%] Built target __idf_esp_hal_gpio
+[ 65%] Built target __idf_esp_security
+[ 90%] Built target __idf_hal
+[ 67%] Built target __idf_esp_timer
+[ 94%] Built target __idf_soc
+[ 69%] Built target __idf_esp_hal_ana_conv
+[ 96%] Built target __idf_xtensa
+[ 70%] Built target __idf_esp_hal_i2s
+[ 97%] Built target __idf_main
+[ 71%] Built target __idf_esp_hal_uart
+[ 98%] Built target bootloader.elf
+[ 71%] Built target __idf_esp_hal_wdt
+[100%] Built target gen_bootloader_binary
+[100%] Built target gen_project_binary
+[ 72%] Built target __idf_esp_hal_timg
+[ 75%] Built target __idf_efuse
+[ 76%] Built target __idf_esp_partition
+[ 77%] Built target __idf_esp_app_format
+Bootloader binary size 0x65c0 bytes. 0xa40 bytes (9%) free.
+[100%] Built target bootloader_check_size
+[ 78%] Built target __idf_esp_hal_security
+[100%] Built target app
+[ 83%] Built target __idf_spi_flash
+[ 83%] No install step for 'bootloader'
+[ 83%] Completed 'bootloader'
+[ 84%] Built target __idf_esp_mm
+[ 86%] Built target bootloader
+[ 87%] Built target __idf_esp_hal_cache
+[ 88%] Built target __idf_esp_driver_gpio
+[ 89%] Built target __idf_esp_hal_mspi
+[ 89%] Built target __idf_esp_hal_clock
+[ 90%] Built target __idf_esp_hal_gpspi
+[ 92%] Built target __idf_esp_hal_gpio
+[ 94%] Built target __idf_esp_stdio
+[ 95%] Built target __idf_xtensa
+[ 98%] Built target __idf_main
+[ 98%] Built target __ldgen_output_sections.ld
+[100%] Built target esp_xv6.elf
+[100%] Built target gen_esp_xv6_binary
+[100%] Built target gen_project_binary
+esp_xv6.bin binary size 0x53be0 bytes. Smallest app partition is 0x100000 bytes. 0xac420 bytes (67%) free.
+[100%] Built target app_check_size
+[100%] Built target app
+esptool --chip esp32 -p /dev/cu.usbserial-1130 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 40m --flash-size 4MB 0x1000 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 esp_xv6.bin --skip-flashed
+esptool v5.7.0
+Serial port /dev/cu.usbserial-1130:
+Connecting.......
+Connected to ESP32 on /dev/cu.usbserial-1130:
+Chip type:          ESP32-D0WD-V3 (revision v3.0)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                e0:5a:1b:aa:d8:74
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00001000...
+SHA digest in image updated.
+Comparing flash contents against new data...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Compressed 26048 bytes to 16581...
+Writing at 0x000074ba ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸  98.8% 16.00kB/16.19kB [0s] 
+Writing at 0x000075c0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 16.19kB/16.19kB [0s] 
+Wrote 26048 bytes (16581 compressed) at 0x00001000 in 0.9 seconds (240.3 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+Comparing flash contents against new data...
+'partition_table/partition-table.bin' at 0x00008000 already in flash, skipping write.
+
+Writing 'esp_xv6.bin' at 0x00010000...
+Comparing flash contents against new data...
+Flash will be erased from 0x00010000 to 0x00063fff...
+Compressed 343008 bytes to 117273...
+Writing at 0x0003d455 ━━━━                            14.0% 16.00kB/114.52kB [0s] 
+Writing at 0x00044975 ━━━━━━━━                        27.9% 32.00kB/114.52kB [1s] 
+Writing at 0x0004af1d ━━━━━━━━━━━━╸                   41.9% 48.00kB/114.52kB [2s] 
+Writing at 0x00050532 ━━━━━━━━━━━━━━━━╸               55.9% 64.00kB/114.52kB [2s] 
+Writing at 0x00056579 ━━━━━━━━━━━━━━━━━━━━╸           69.9% 80.00kB/114.52kB [3s] 
+Writing at 0x0005cb4b ━━━━━━━━━━━━━━━━━━━━━━━━━       83.8% 96.00kB/114.52kB [3s] 
+Writing at 0x000629b0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   97.8% 112.00kB/114.52kB [4s] 
+Writing at 0x00063be0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 114.52kB/114.52kB [4s] 
+Wrote 343008 bytes (117273 compressed) at 0x00010000 in 4.2 seconds (652.2 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
+[100%] Built target flash
+Done

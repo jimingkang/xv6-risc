@@ -1,0 +1,9 @@
+xv6 image: 128 blocks (128 KiB)
+esptool v5.7.0
+Creating ESP32 image...
+Merged 1 ELF section.
+Successfully created ESP32 image.
+   text	   data	    bss	    dec	    hex	filename
+ 149332	    132	 240272	 389736	  5f268	/Users/jimingkang/esp-idf/esp-xv6/baremetal/build/esp_xv6_native.elf
+BAREMETAL BUILD PASSED: no undefined symbols, FreeRTOS, newlib, or OS runtime linked.
+/Users/jimingkang/esp-idf/esp-xv6/baremetal/build/esp_xv6_native.bin

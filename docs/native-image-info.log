@@ -1,0 +1,44 @@
+esptool v5.7.0
+Image size: 149552 bytes
+
+ESP32 Image Header
+==================
+Image version: 1
+Entry point: 0x40080410
+Segments: 3
+Flash size: 4MB
+Flash freq: 40m
+Flash mode: DIO
+
+ESP32 Extended Image Header
+===========================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 0 (ESP32)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v655.35
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x20b5c  0x3f400020  0x00000018  DROM
+      1  0x00084  0x3ffb0000  0x00020b7c  BYTE_ACCESSIBLE, DRAM
+      2  0x03bf8  0x40080000  0x00020c08  IRAM
+
+ESP32 Image Footer
+==================
+Checksum: 0x24 (valid)
+Validation hash: 299878234f022986b3cba488dda7280da5b0d0bb4ae3cf31a717a9928c95ee9f (valid)
+
+Application Information
+=======================
+Project name: esp_xv6_native
+App version: M2-baremetal
+Compile time: Nov 27 2026 18:49:16
+ELF file SHA256: 0000000000000000000000000000000000000000000000000000000000000000
+ESP-IDF: standalone-call0-no-FreeRTOS
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 655.35
+MMU page size: 64 KB
+Secure version: 0
